@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة مشاريع برمجة الروبوت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and practical for 13–14-year-olds and their teacher
+   IDEA the VEXcode VR "Art Canvas": grid paper on which a robot's pen draws, with an AI co-pilot at every step
+   PICTURE home: octagon drawn edge by edge (book example 7); sessions: 45-minute strip split by stage
+   COLOUR white grid paper, charcoal ink, VEX orange accent, AI violet, six stage hues
+   TYPE Cairo 800 titles + IBM Plex Sans Arabic text
+   LAYOUT top nav, title band over grid, content column 1100px; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15181c);--ink:light-dark(#1d2228,#eceff2);--soft:light-dark(#5b636c,#a9b1ba);--line:light-dark(#dfe4e8,#2d333a);--card:light-dark(#f6f8f9,#1d2126);--grid:light-dark(#e9eef2,#20262c);--or:#e8601c;--or2:light-dark(#fde9dd,#3a2418);--ai:light-dark(#5a3fc0,#b9a8ff);--ai2:light-dark(#efeafe,#251f3d);--ok:#1f8a5b;--bad:#c62828}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;line-height:1.3;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,42px);font-weight:800}
+h2{font-size:clamp(21px,2.6vw,27px);font-weight:800}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 .8em}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1100px;margin-inline:auto;padding-inline:max(4vw,16px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-block:8px}
+.brand{text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px;line-height:1.3}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--or);position:relative;flex:none}
+.brand i::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.brand b{font:800 17px Cairo,sans-serif;display:block}
+.brand small{font-size:13px;color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px;color:var(--soft)}
+nav a.on{background:var(--or2);color:var(--ink);font-weight:600}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);cursor:pointer;min-height:44px}
+.tog input{width:20px;height:20px;accent-color:var(--or)}
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:36px 36px;border-bottom:1px solid var(--line)}
+.hero .wrap{padding-block:clamp(24px,3.6vw,46px)}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.by{font-size:15px;margin-top:10px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.band{padding-block:clamp(22px,3.2vw,40px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tag{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;white-space:nowrap;text-decoration:none}
+.tag.o{background:var(--or2);border-color:transparent}
+.tag.a{background:var(--ai2);border-color:transparent;color:var(--ai);font-weight:600}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card .k{font-size:14px;color:var(--soft)}
+.dq{font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "IBM Plex Sans Arabic",sans-serif;text-decoration:none;cursor:pointer}
+.btn.p{background:var(--or);border-color:var(--or);color:#fff}
+.btn.v{background:var(--ai);border-color:var(--ai);color:light-dark(#fff,#15181c)}
+.btn.s{min-height:34px;padding:4px 10px;font-size:14px}
+.btn:focus-visible,nav a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.strip{display:flex;min-height:58px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:14px 0 6px}
+.strip a,.strip span{display:flex;flex-direction:column;justify-content:center;padding:6px 10px;text-decoration:none;color:#fff;font-size:14px;line-height:1.35;overflow:hidden}
+.strip b{font-size:15px}
+.legend{font-size:14px;color:var(--soft)}
+.stage{border:1px solid var(--line);border-radius:16px;margin:22px 0;overflow:hidden}
+.stage>.hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 18px;color:#fff}
+.stage>.hd h2{margin:0;font-size:24px}
+.stage>.hd .min{margin-inline-start:auto;font-weight:600;white-space:nowrap}
+.aiproc{background:var(--ai2);color:var(--ink);padding:10px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.aiproc b{color:var(--ai)}
+.stage>.bd{padding:18px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+ol.steps{margin:0;padding-inline-start:22px}
+ol.steps li{margin-bottom:8px}
+.book{margin-top:14px;border-inline-start:4px solid var(--or);background:var(--card);border-radius:10px;padding:10px 14px}
+.book h3{font-size:16px;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.book p{font-size:15.5px;margin:0}
+.book ul{margin:4px 0 0;padding-inline-start:18px;font-size:15.5px}
+.roles{display:grid;gap:12px;align-content:start}
+.role{border-radius:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line)}
+.role h3{font-size:16px;margin-bottom:4px}
+.role ul{margin:0;padding-inline-start:18px;font-size:15px}
+.ai{border:2px solid var(--ai);border-radius:12px;padding:12px 14px;background:var(--ai2)}
+.ai h3{font-size:16px;margin-bottom:2px;color:var(--ai)}
+.ai pre{white-space:pre-wrap;font:15px/1.7 "IBM Plex Sans Arabic",sans-serif;background:var(--bg);border-radius:8px;padding:10px;margin:8px 0;border:1px solid var(--line)}
+.ind{border:1px dashed var(--soft);border-radius:10px;padding:8px 12px;font-size:14.5px;color:var(--soft);margin-top:10px}
+.prod{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}
+label.f{display:block;font-weight:600;font-size:15px;margin:8px 0 4px}
+textarea{width:100%;font:16px/1.6 "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:10px;padding:10px;min-height:84px;resize:vertical}
+select{font:15px "IBM Plex Sans Arabic",sans-serif;min-height:40px;border-radius:8px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);flex:none}
+.saved{font-size:13px;color:var(--ok);min-height:18px}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.chk:last-child{border:0}
+.chk select{margin-inline-start:auto}
+.chk code{direction:ltr;unicode-bidi:isolate;font-size:14px}
+.chk .r{font-weight:700;min-width:1.2em}
+.chk .r.ok{color:var(--ok)}.chk .r.no{color:var(--bad)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--card)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.opt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:15px}
+.opt b{display:block}
+.note{font-size:14px;color:var(--soft)}
+.home{margin-top:22px;border-radius:14px;padding:16px 18px;background:var(--or2)}
+.home h2{font-size:21px}
+.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:20px}
+.toc a{display:flex;justify-content:space-between;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.toc a span:last-child{white-space:nowrap;color:var(--soft)}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(860px,96vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dv{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.dv b{margin-inline-end:auto}
+.dimg{padding:10px;max-height:82vh;overflow:auto}
+.dimg img{display:block;margin:auto;width:100%;height:auto;background:#fff;border-radius:6px}
+.act{border:1px solid var(--line);border-radius:14px;margin:16px 0;background:var(--bg);overflow:hidden}
+.act.done{border-color:var(--ok)}
+.ah{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.ah .aid{font:800 15px Cairo,sans-serif;color:var(--or);white-space:nowrap}
+.ah h3{margin:0;font-size:19px}
+.ah .sp{margin-inline-start:auto}
+.ab{padding:16px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px}
+.side{display:grid;gap:12px;align-content:start}
+.lbl{font:700 15px Cairo,sans-serif;margin:12px 0 4px;color:var(--soft)}
+.lbl:first-child{margin-top:0}
+.stp{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:16px;cursor:pointer}
+.stp input{width:20px;height:20px;margin-top:5px;accent-color:var(--ok);flex:none}
+.stp input:checked+span{color:var(--soft);text-decoration:line-through}
+.poe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.poe textarea{min-height:70px}
+.poe label{font-size:14px;font-weight:600;display:block;margin-bottom:3px}
+.okl{margin-top:12px;font-size:15px;border-radius:10px;padding:8px 12px;background:light-dark(#e7f5ee,#12291f)}
+.okl b{color:var(--ok)}
+.donebox{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+.donebox input{width:22px;height:22px;accent-color:var(--ok)}
+.trace{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin-top:6px}
+.trace label{font-size:13px;color:var(--soft)}
+.trace input{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:6px;border-radius:8px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);text-align:center}
+.trace input.ok{border-color:var(--ok);background:light-dark(#e7f5ee,#12291f)}.trace input.no{border-color:var(--bad)}
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--ok);width:0}
+@media(max-width:820px){.ab{grid-template-columns:1fr}.poe{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-block:18px;font-size:14px;color:var(--soft)}
+@media(max-width:820px){.split{grid-template-columns:1fr}.fig{min-height:240px}.g3,.g2,.opts{grid-template-columns:1fr}.stage>.bd{grid-template-columns:1fr}}
+@media(max-width:600px){header{position:static}.strip{flex-wrap:wrap}.strip a,.strip span{flex:1 1 45%!important}nav a{padding:8px 7px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){#oct path{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw .5s ease forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#home"><i></i><span><b>مشاريع برمجة الروبوت</b></span></a>
+  <nav id="nav"></nav>
+</div></header>
+<main id="app"></main>
+<dialog id="dlg" aria-label="صفحة من الكتاب"><div class="dv"><b id="dlgt"></b><button class="btn s" id="dprev">السابقة</button><button class="btn s" id="dnext">التالية</button><button class="btn s" id="dclose">إغلاق</button></div><div class="dimg"><img id="dimg" alt=""></div></dialog>
+<footer><div class="wrap">بيئة تعلم قائمة على المشاريع مدعومة بالذكاء الاصطناعي التوليدي لتدريس الوحدة الخامسة «برمجة الروبوت» – المهارات الرقمية، الصف الثاني المتوسط (طبعة 1448هـ).</div></footer>
+<script src="data.js"></script>
+<script>
+{
+const VEX='https://vr.vex.com';
+const LINKS={gemini:'https://gemini.google.com/',chatgpt:'https://chatgpt.com/'};
+const ST={'اختيار المشكلة':'#b5482a','التخطيط':'#2f6f9f','التنفيذ':'#2d8a62','المتابعة':'#8a6a12','التقويم':'#7b4a9e','عرض المنتج النهائي':'#3d4b5c'};
+const ORDER=Object.keys(ST);
+const AIPROC={
+'اختيار المشكلة':'يحاورك المساعد في موقف المشروع بأسئلة تكشف ما يتكرر وما يتغير، ويقترح أمثلة واقعية مشابهة، ويبقى الاختيار لمجموعتك.',
+'التخطيط':'يراجع المساعد خطتك وخوارزميتك بأسئلة تكشف ما ينقصها، دون أن يكتب الخطة أو الكود.',
+'التنفيذ':'يقدّم لك المساعد تلميحات متدرجة وشرحًا للمفاهيم بأمثلة من الحياة، عندما تتعثر بعد محاولتك بنفسك.',
+'المتابعة':'يقرأ المساعد كود بايثون الذي تنسخه من عارض الكود، ويشير إلى الجزء الذي يستحق الفحص، ويسألك عن السبب دون أن يصلحه.',
+'التقويم':'بعد أن تقوّم عملك ذاتيًا، تعرض تقويمك على المساعد، فيسألك عن الدليل على كل بند وينبهك إلى ما قد يحتاج إلى تحسين، دون أن يمنح درجة. الحكم النهائي لمعلمك.',
+'عرض المنتج النهائي':'تتدرب مع المساعد على العرض: تكتب شرحك أولًا، فيطرح عليك أسئلة كما يطرحها زائر المعرض، ويقترح ما يجعل شرحك أوضح.'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('robotPBL')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('robotPBL',JSON.stringify(store))}catch(e){}};
+const AI_RULES='المساعد الذكي جزء من كل نشاط: يحاور ويلمّح ويشرح ويسأل، ولا يكتب المقطع البرمجي بدلًا منك. جرّب بنفسك أولًا، ثم اسأل.';
+const P=window.UNIT.P;
+const REFLECT=['ما أكثر ما استمتعت به في هذا المشروع؟','ما مدى ثقتك الآن بقدرتك على البرمجة؟ ولماذا؟','كيف ساعدك المساعد الذكي؟ وهل فكّرت بنفسك قبل أن تسأله؟','ما الذي تريد أن تتعلمه بعد ذلك في البرمجة؟'];
+const CHARTER=['أحاول بنفسي أولًا قبل أن أسأل المساعد.','أطلب التلميح والشرح والأسئلة، ولا أطلب الحل أو الكود الكامل.','لا أنسخ كودًا من المساعد إلى مشروعي؛ أبني كل لبنة بنفسي.','أقوّم عملي بنفسي أولًا، ثم أعرض تقويمي على المساعد.','لا أستخدم المساعد في التدريبات الفردية ولا في الاختبارات.','لا أكتب في المساعد اسمي الكامل أو أي معلومة شخصية.','أتحقق مما يقوله المساعد بالتجربة، فقد يخطئ.','الحكم النهائي على عملي للمعلم.'];
+const TOC=[['الوحدة الخامسة: برمجة الروبوت – أهداف التعلم',336],['هل تذكر؟ بيئة فيكس كود في آر',337],['الدرس الأول: التحكم في الروبوت – المتغيرات',339],['طريقة استخدام المتغيرات للتحكم في حركات الروبوت',344],['العمليات الحسابية',347],['التكرارات وتكرار حتى',349],['الأعداد الزوجية والفردية',355],['عارض الكود',357],['معاملات بايثون',358],['حلقتا while وfor',360],['لنطبق معًا (الدرس الأول)',361],['الدرس الثاني: البرمجة التركيبية',364],['إنشاء عنصر البرمجة الجديد',366],['المثال 2: رسم شكل زهرة',370],['المعاملات',376],['إضافة معامل إدخال رقمي',381],['لنطبق معًا (الدرس الثاني)',388],['مشروع الوحدة',391]];
+const INTRO=[
+ {id:'ت-1',t:'هل تذكر؟ بيئة فيكس كود في آر',type:'نشاط استكشافي',m:15,where:'vr.vex.com',p:337,pe:338,
+  book:{d:'فيكس كود في آر (VEXcode VR) منصة برمجية قائمة على اللبنات ومدعومة من سكراتش لبرمجة الروبوت الافتراضي. تسحب اللبنات إلى مساحة العمل وتوصلها معًا. الملعب مساحة افتراضية تنفذ فيها مقاطعك بسيناريوهات مختلفة، مربعاته 200 × 200 مليمتر.'},
+  steps:['افتح vr.vex.com.','جد في الواجهة: فئات اللبنات البرمجية، وشريط الأدوات، وقائمة ملف، ومساحة العمل.','جد: فتح/إغلاق لوحة اللبنات، وتكبير/تصغير اللبنات، وحجم العرض القياسي.','اضغط «افتح الملعب» وجد: الكاميرا العلوية، وكاميرا الشخص الأول، وموضع البدء، وإعادة تعيين المشهد.','جد: تشغيل المقطع خطوة بخطوة، ونافذة المراقبة، ومستعرض البرمجة، ومقاطع الفيديو التعليمية.','جرّب الملاعب الثلاثة: خريطة الشبكة، وقماش الفن، وجدار المتاهة.','احفظ مشروعًا فارغًا باسمك وافتحه مرة أخرى.'],
+  ok:'وجدت كل أجزاء الواجهة، وحفظت مشروعًا وفتحته.',
+  ai:{r:'يختبر معرفتك بأجزاء الواجهة بأسئلة، ولا يشرح لك البرمجة الآن.',p:'أنا طالب في الصف الثاني المتوسط وأتعرف على بيئة فيكس كود في آر. اسألني ثلاثة أسئلة عن أجزاء الواجهة لأتأكد أني عرفتها، ولا تشرح لي البرمجة الآن.'}},
+ {id:'ت-2',t:'التدرب على المساعد الذكي',type:'نشاط تدريبي',m:20,where:'Gemini أو ChatGPT',proc:true,
+  steps:['افتح المساعد المخصص.','اقرأ دور المساعد في كل خطوة من خطوات المشروع (الجدول).','انسخ بطاقة اللغز واطلب تلميحًا لا حلًا.','حاول حل اللغز بعد التلميح، ثم اطلب تلميحًا ثانيًا إن احتجت.','ناقش زملاءك: متى يكون السؤال جيدًا؟'],
+  rec:[['a-t2','ما الفرق بين أن تطلب الحل وأن تطلب التلميح؟ وكيف كان شعورك حين حللت اللغز بنفسك؟']],
+  ok:'حللت اللغز بنفسك بعد تلميح أو تلميحين.',
+  ai:{r:'يعطيك تلميحًا واحدًا لحل لغز، ثم يسألك ماذا جربت؛ هكذا سيعمل معك في كل المشاريع.',p:'لدي لغز: رتّب الأعداد 1 و2 و3 و4 في مربع 2×2 بحيث يكون مجموع كل صف 5، ومجموع كل عمود ليس 5.\nلا تعطني الحل. أعطني تلميحًا واحدًا فقط، ثم اسألني ماذا جربت.'}},
+ {id:'ت-3',t:'ميثاق استخدام المساعد الذكي',type:'تعهّد',m:10,where:'المنصة',charter:true,
+  steps:['اقرأ بنود الميثاق.','ناقش مع زملائك بندًا واحدًا: لماذا هو مهم؟','اكتب اسمك الأول وتعهدك.'],
+  rec:[['charter','اسمي الأول وتعهدي بالميثاق']],
+  ok:'كتبت تعهدك.',
+  ai:{r:'يسألك عن موقف تحتاج فيه إلى أحد بنود الميثاق، لتتدرب على الالتزام به.',p:'اسألني عن موقف قد أُغرى فيه بطلب الحل من المساعد بدل التلميح، ثم اسألني: ماذا أفعل حسب الميثاق؟'}}];
+
+const SESS=P.flatMap(p=>p.sessions.map(s=>(s.proj=p,s.id='s'+s.n,s.acts=s.stages.flatMap(g=>g.acts.map(a=>(a.stage=g.s,a))),s)));
+const ALLACTS=[...INTRO,...SESS.flatMap(s=>s.acts)];
+const QUIZ={},TRACE={};ALLACTS.forEach(a=>{if(a.quiz)QUIZ[a.quiz.id]=a.quiz;if(a.trace)TRACE[a.trace.id]=a.trace});
+const NAV=[['home','الرئيسة'],['intro','التمهيدية'],['p1','المشروع 1'],['p2','المشروع 2'],['p3','المشروع 3'],['assistant','المساعد الذكي'],['book','الكتاب'],['portfolio','ملف إنجازي']];
+const smin=g=>g.acts.reduce((a,x)=>a+x.m,0);
+
+const pg=(p,pe)=>`<button class="btn s" data-page="${p}">ص ${pe?p+'–'+pe:p}</button>`;
+const field=(id,lab)=>`<label class="f" for="${id}">${esc(lab)}</label><textarea id="${id}" data-k="${id}">${esc(store[id]||'')}</textarea><div class="saved" id="${id}-ok"></div>`;
+const copyBtn=(txt,lab)=>`<button class="btn" data-copy="${esc(txt)}">${lab||'نسخ'}</button>`;
+const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const procTable=()=>`<div class="scroll"><table><tr><th>الخطوة</th><th>إجراء الذكاء الاصطناعي التوليدي</th></tr>${ORDER.map(s=>`<tr><th style="color:${ST[s]}">${s}</th><td>${esc(AIPROC[s])}</td></tr>`).join('')}</table></div>`;
+const quizBox=q=>`<p>${esc(q.t)}</p>${q.items.map((it,i)=>{const k=q.id+'_'+i;return `<div class="chk"><span>${q.code?`<code>${esc(it[0])}</code>`:esc(it[0])}</span><select data-k="${k}" id="${k}" aria-label="${esc(it[0])}"><option value=""></option>${q.opts.map(o=>`<option ${store[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select><span class="r" id="${k}-r"></span></div>`}).join('')}<div class="row" style="margin-top:8px"><button class="btn s" data-quiz="${q.id}">تحقق من إجاباتي</button><span class="note" id="${q.id}-res"></span></div>`;
+const traceBox=t=>`<div class="lbl">${esc(t.label)}</div><div class="trace">${[...Array(t.rows)].map((_,i)=>{const k=t.id+'_'+i;return `<div><label for="${k}">الحلقة ${i+1}</label><input id="${k}" data-k="${k}" inputmode="numeric" value="${esc(store[k]||'')}"></div>`}).join('')}</div><div class="row" style="margin-top:8px"><button class="btn s" data-trace="${t.id}">تحقق</button><span class="note" id="${t.id}-res"></span></div>`;
+const checkBox=p=>p.check.map((c,i)=>{const k=p.id+'chk'+i;return `<div class="chk"><span>${esc(c)}</span><select data-k="${k}" id="${k}" aria-label="${esc(c)}">${['','متحقق','يحتاج إلى تحسين'].map(o=>`<option ${store[k]===o?'selected':''}>${o}</option>`).join('')}</select></div>`}).join('');
+const rubricBox=p=>`<div class="scroll"><table><tr><th>المعيار</th><th>متقن (4)</th><th>جيد (3)</th><th>مقبول (2)</th><th>يحتاج إلى تحسين (1)</th></tr>${p.rubric.map(r=>`<tr>${r.map((c,j)=>j?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+const POE=[['توقّعي (قبل التشغيل)',1],['ما لاحظته (بعد التشغيل)',2],['تفسيري',3]];
+
+const actHtml=(a,p)=>{const done=store['done-'+a.id];
+ return `<article class="act${done?' done':''}" id="act-${a.id}"><div class="ah"><span class="aid">النشاط (${a.id})</span><h3>${esc(a.t)}</h3><span class="tag o">${esc(a.type)}</span><span class="tag">${a.m} دقائق</span><span class="tag">أين: ${esc(a.where)}</span>${a.p?pg(a.p,a.pe):''}<span class="sp"></span></div>
+<div class="ab"><div>
+${a.book?`<div class="book" style="margin-top:0"><h3>من الكتاب</h3>${a.book.d?`<p>${esc(a.book.d)}</p>`:''}${a.book.l?list(a.book.l):''}</div>`:''}
+${a.opts?`<div class="opts">${a.opts.map(o=>`<div class="opt"><b>${esc(o[0])}</b>${esc(o[1])}</div>`).join('')}</div>`:''}
+<div class="lbl">ماذا تفعل</div>${a.steps.map((s,i)=>{const k='st-'+a.id+'-'+i;return `<label class="stp"><input type="checkbox" data-k="${k}" ${store[k]?'checked':''}><span>${esc(s)}</span></label>`}).join('')}
+${a.charter?`<ol class="steps" style="margin-top:8px">${CHARTER.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}
+${a.proc?`<div style="margin-top:10px">${procTable()}</div>`:''}
+${a.poe?`<div class="lbl">توقّع، ثم لاحظ، ثم فسّر</div><p style="margin:0 0 4px">${esc(a.poe)}</p><div class="poe">${POE.map(([l,n])=>{const k='poe-'+a.id+'-'+n;return `<div><label for="${k}">${l}</label><textarea id="${k}" data-k="${k}">${esc(store[k]||'')}</textarea></div>`}).join('')}</div>`:''}
+${a.trace?traceBox(a.trace):''}
+${a.quiz?`<div class="lbl">أجب هنا</div>${quizBox(a.quiz)}`:''}
+${a.check?`<div class="lbl">قائمة التقويم الذاتي</div>${checkBox(p)}`:''}
+${a.rubric?`<div class="lbl">سلم التقدير</div>${rubricBox(p)}`:''}
+${a.reflect?REFLECT.map((q,i)=>field(a.reflect+'ref'+i,q)).join(''):''}
+${(a.rec||[]).map(([k,l])=>field(k,l)).join('')}
+<div class="okl"><b>أعرف أني نجحت عندما:</b> ${esc(a.ok)}</div></div>
+<div class="side"><div class="ai"><h3>دور المساعد الذكي في هذا النشاط</h3><p style="margin:0;font-size:15px">${esc(a.ai.r)}</p>${a.ind?'<div class="ind">تدريب فردي: لا تستخدم المساعد أثناء الحل.</div>':''}<pre>${esc(a.ai.p)}</pre><div class="row">${copyBtn(a.ai.p,'نسخ السؤال')}<a class="btn v" href="${LINKS.gemini}">Gemini</a><a class="btn v" href="${LINKS.chatgpt}">ChatGPT</a></div></div>
+<label class="donebox"><input type="checkbox" data-done="${a.id}" ${done?'checked':''}> أنجزت هذا النشاط</label></div></div></article>`};
+
+const strip=se=>`<div class="strip">${se.stages.map((g,i)=>`<a href="#${se.id}" data-go="st${i}" style="flex:${smin(g)} 1 0;background:${ST[g.s]}"><b>${esc(g.s)}</b><span>${smin(g)} دقيقة · ${g.acts.length} ${g.acts.length>2?'أنشطة':g.acts.length==2?'نشاطان':'نشاط'}</span></a>`).join('')}</div><div class="legend">مجموع الحصة: ${se.stages.reduce((a,g)=>a+smin(g),0)} دقيقة · المساعد الذكي حاضر في كل نشاط</div>`;
+const progHtml=acts=>{const d=acts.filter(a=>store['done-'+a.id]).length;return `<div class="legend" id="progt">أنجزت ${d} من ${acts.length} أنشطة</div><div class="prog"><i id="progb" style="width:${acts.length?d/acts.length*100:0}%"></i></div>`};
+const stageHtml=(g,i,p)=>`<section class="stage" id="st${i}"><div class="hd" style="background:${ST[g.s]}"><h2>${esc(g.s)}</h2><span class="min">${smin(g)} دقيقة</span></div><div class="aiproc"><b>إجراء الذكاء الاصطناعي التوليدي في هذه الخطوة:</b> ${esc(AIPROC[g.s])}</div><div style="padding:0 14px 4px">${g.acts.map(a=>actHtml(a,p)).join('')}</div></section>`;
+const hero=inner=>`<section class="hero"><div class="wrap">${inner}</div></section>`;
+let CUR=[];
+
+const V={};
+V.home=()=>hero(`<div class="split"><div><h1>استخدام استراتيجية التعلم القائم على المشاريع المدعوم بالذكاء الاصطناعي التوليدي في تدريس برمجة الروبوت</h1><p class="lead">الوحدة الخامسة من كتاب المهارات الرقمية كاملة، في ثلاثة مشاريع و${ALLACTS.length-INTRO.length} نشاطًا تبني فيها مع مجموعتك منتجًا حقيقيًا في فيكس كود في آر، ومعك في كل نشاط مساعد ذكي يحاور ويلمّح ولا يحل.</p>
+<div class="meta"><span class="tag o">8 حصص + حصة تمهيدية</span><span class="tag">45 دقيقة للحصة</span><span class="tag a">مساعد ذكي في كل نشاط</span></div>
+<p class="by">إعداد: <b>علي حسن علي الخيري</b></p>
+<div class="row" style="margin-top:14px"><a class="btn p" href="#intro">ابدأ بالحصة التمهيدية</a><a class="btn" href="#p1">المشروع الأول</a></div></div>
+<div class="fig" aria-label="روبوت يرسم شكلًا ثمانيًا يتبدل لون أضلاعه"><svg id="oct"></svg></div></div>`)+
+`<section class="band"><div class="wrap"><h2>خطوات الاستراتيجية، والذكاء الاصطناعي في كل خطوة</h2><div class="strip">${ORDER.map(s=>`<span style="flex:1 1 0;background:${ST[s]}"><b>${s}</b></span>`).join('')}</div>${procTable()}
+<h2 style="margin-top:28px">المشاريع</h2><div class="g3">${P.map(p=>`<div class="card"><span class="k">الحصص ${p.sessions[0].n}–${p.sessions.at(-1).n} · ${esc(p.lesson)} (${p.pages})</span><h3>${esc(p.short)}</h3><p class="dq">${esc(p.dq)}</p><a class="btn p" href="#${p.id}" style="margin-top:auto">افتح المشروع</a></div>`).join('')}</div></div></section>`;
+
+V.intro=()=>{CUR=INTRO;return hero(`<h1>الحصة التمهيدية</h1><p class="lead">قبل المشاريع: نتعرف على بيئة فيكس كود في آر كما في «هل تذكر؟»، ونتدرب على المساعد الذكي الذي سيرافقنا في كل نشاط.</p><div class="meta"><span class="tag o">45 دقيقة</span><span class="tag">3 أنشطة</span><span class="tag a">مساعد ذكي</span></div>${progHtml(INTRO)}`)+
+`<section class="band"><div class="wrap">${INTRO.map(a=>actHtml(a,null)).join('')}</div></section>`};
+
+P.forEach(p=>{V[p.id]=()=>hero(`<span class="tag o">${esc(p.lesson)} · ${p.pages}</span><h1 style="margin-top:10px">${esc(p.name)}</h1><p class="lead">${esc(p.scene)}</p>`)+
+`<section class="band"><div class="wrap"><div class="card" style="background:var(--or2);border:0"><span class="k">السؤال المحوري</span><h2 style="margin:0">${esc(p.dq)}</h2></div>
+<div class="g2" style="margin-top:18px"><div class="card"><h3>المنتج النهائي</h3><p>${esc(p.product)}</p><h3>المهارات التي سنحتاجها</h3>${list(p.skills)}</div><div class="card"><h3>دور المساعد الذكي في المشروع</h3>${procTable()}</div></div>
+<h2 style="margin-top:28px">الحصص والأنشطة</h2>${p.sessions.map(se=>`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">الحصة ${se.n}: ${esc(se.title)}</h3><a class="btn p" href="#${se.id}">افتح الحصة</a></div><p style="margin:6px 0 0">${esc(se.goal)} <span class="note">(${esc(se.pages)})</span></p>${strip(se)}<p class="note" style="margin-top:8px">${se.acts.map(a=>`(${a.id}) ${esc(a.t)}`).join(' · ')}</p></div>`).join('')}</div></section>`});
+
+SESS.forEach((se,i)=>{V[se.id]=()=>{const p=se.proj,pv=SESS[i-1],nx=SESS[i+1];CUR=se.acts;
+ return hero(`<a href="#${p.id}" class="tag">${esc(p.name)}</a><h1 style="margin-top:10px">الحصة ${se.n}: ${esc(se.title)}</h1><p class="lead">${esc(se.goal)}</p><p><b>السؤال المحوري:</b> ${esc(p.dq)}</p><p class="note">صفحات الكتاب: ${esc(se.pages)}</p>${strip(se)}${progHtml(se.acts)}`)+
+`<section class="band"><div class="wrap"><div class="row"><a class="btn" href="${VEX}">فتح فيكس كود في آر</a><span class="note">${esc(AI_RULES)}</span></div>
+${se.stages.map((g,j)=>stageHtml(g,j,p)).join('')}
+<div class="home"><h2>النشاط البيتي</h2><p>${esc(se.home[0])}</p><p class="note">${esc(se.home[1])}</p>${field('home-'+se.n,'ماذا أنجزت في النشاط البيتي؟')}</div>
+<div class="next">${pv?`<a class="btn" href="#${pv.id}">→ الحصة ${pv.n}</a>`:'<span></span>'}${nx?`<a class="btn p" href="#${nx.id}">الحصة ${nx.n} ←</a>`:`<a class="btn p" href="#portfolio">ملف إنجازي ←</a>`}</div></div></section>`}});
+
+V.assistant=()=>hero(`<h1>المساعد الذكي</h1><p class="lead">${esc(AI_RULES)}</p><div class="row" style="margin-top:12px"><a class="btn v" href="${LINKS.gemini}">فتح المساعد في Gemini</a><a class="btn v" href="${LINKS.chatgpt}">فتح المساعد في ChatGPT</a></div>`)+
+`<section class="band"><div class="wrap"><h2>إجراء الذكاء الاصطناعي في كل خطوة</h2>${procTable()}
+<div class="g2" style="margin-top:18px"><div class="card"><h2>ميثاق الاستخدام</h2><ol class="steps">${CHARTER.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div><div class="card"><h2>كيف أكتب سؤالًا جيدًا؟</h2>${list(['أبدأ باسم الخطوة: «الخطوة: المتابعة».','أذكر ما أريد أن يفعله الروبوت.','أذكر ما جرّبته أو ألصق كود بايثون من عارض الكود.','أذكر ما حدث فعلًا.','أطلب تلميحًا أو سؤالًا، لا حلًا.'])}<p class="note">كل نشاط في المنصة فيه سؤال جاهز تنسخه وتكمل الفراغات.</p></div></div></div></section>`;
+
+V.book=()=>hero(`<h1>الكتاب: الوحدة الخامسة</h1><p class="lead">صفحات الوحدة كما في كتاب المهارات الرقمية للصف الثاني المتوسط (ص 336–392). اضغط أي موضوع لفتح صفحته.</p>`)+
+`<section class="band"><div class="wrap"><div class="toc">${TOC.map(([t,p])=>`<a href="#book" data-page="${p}"><span>${esc(t)}</span><span>ص ${p}</span></a>`).join('')}</div></div></section>`;
+
+const allFields=()=>{const o=[];ALLACTS.forEach(a=>{const lab=`(${a.id}) ${a.t}`;if(a.poe)POE.forEach(([l,n])=>o.push(['poe-'+a.id+'-'+n,lab+' – '+l]));(a.rec||[]).forEach(([k,l])=>o.push([k,lab+' – '+l]));if(a.reflect)REFLECT.forEach((q,i)=>o.push([a.reflect+'ref'+i,lab+' – '+q]))});SESS.forEach(s=>o.push(['home-'+s.n,'النشاط البيتي – الحصة '+s.n]));return o};
+V.portfolio=()=>{const d=ALLACTS.filter(a=>store['done-'+a.id]).length;return hero(`<h1>ملف إنجازي</h1><p class="lead">كل ما كتبته في الأنشطة محفوظ هنا على جهازك. انسخه وأرسله لمعلمك في نهاية كل حصة.</p><p>أنجزت ${d} من ${ALLACTS.length} نشاطًا.</p><div class="row"><button class="btn p" id="exp">نسخ ملف الإنجاز</button><button class="btn" id="clr">مسح ما كتبته</button></div>`)+
+`<section class="band"><div class="wrap">${allFields().filter(([k])=>store[k]).map(([k,l])=>`<div class="card" style="margin-bottom:10px"><span class="k">${esc(l)}</span><div>${esc(store[k]).replace(/\n/g,'<br>')}</div></div>`).join('')||'<p class="note">لم تكتب شيئًا بعد. ابدأ من الحصة التمهيدية.</p>'}</div></section>`};
+
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const drawOct=()=>{const s=document.getElementById('oct');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const g=Math.max(22,Math.round(Math.min(W,H)/9));let grid='';for(let x=0;x<=W;x+=g)grid+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;for(let y=0;y<=H;y+=g)grid+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`;
+ const r=Math.min(W,H)*.38,cx=W/2,cy=H/2;const pts=[...Array(9)].map((_,i)=>{const a=Math.PI/8+i*Math.PI/4;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+ const side=Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1]);
+ let p='';for(let i=0;i<8;i++)p+=`<path d="M${pts[i][0]} ${pts[i][1]}L${pts[i+1][0]} ${pts[i+1][1]}" stroke="${i%2?'#c62828':'currentColor'}" style="--l:${side};animation-delay:${i*.18}s"/>`;
+ const [rx,ry]=pts[0];
+ s.innerHTML=`<g stroke="var(--grid)" stroke-width="1">${grid}</g><g fill="none" stroke-width="7" stroke-linecap="round">${p}</g><g transform="translate(${rx},${ry}) rotate(112)"><rect x="-22" y="-17" width="44" height="34" rx="7" fill="#e8601c"/><rect x="-22" y="-23" width="44" height="8" rx="3" fill="#2a2f35"/><rect x="-22" y="15" width="44" height="8" rx="3" fill="#2a2f35"/><circle r="6" fill="#fff"/><circle r="2.5" fill="#2a2f35"/></g>`};
+let ro=null;
+const render=()=>{const h=(location.hash||'#home').slice(1);const key=V[h]?h:'home';CUR=[];
+ app.innerHTML=V[key]();
+ const sec=SESS.find(x=>x.id===key);const projKey=sec?sec.proj.id:key;
+ nav.innerHTML=NAV.map(([k,l])=>`<a href="#${k}" class="${projKey===k?'on':''}">${l}</a>`).join('');
+ if(ro)ro.disconnect();const s=document.getElementById('oct');if(s){ro=new ResizeObserver(drawOct);ro.observe(s)}
+ window.scrollTo(0,0)};
+const updProg=()=>{const t=document.getElementById('progt'),b=document.getElementById('progb');if(!t||!CUR.length)return;const d=CUR.filter(a=>store['done-'+a.id]).length;t.textContent=`أنجزت ${d} من ${CUR.length} أنشطة`;b.style.width=d/CUR.length*100+'%'};
+window.addEventListener('hashchange',render);
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||e.target.type==='checkbox')return;store[k]=e.target.value;save();const ok=document.getElementById(k+'-ok');if(ok)ok.textContent='حُفظ على جهازك'});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.done){store['done-'+t.dataset.done]=t.checked;save();t.closest('.act').classList.toggle('done',t.checked);updProg();return}
+ const k=t.dataset&&t.dataset.k;if(!k)return;store[k]=t.type==='checkbox'?t.checked:t.value;save()});
+const copy=async(t,btn)=>{try{await navigator.clipboard.writeText(t);btn.textContent='تم النسخ'}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');btn.textContent='تم النسخ'}catch(_){btn.textContent='انسخ يدويًا'}a.remove()}};
+const dlg=document.getElementById('dlg'),dimg=document.getElementById('dimg'),dt=document.getElementById('dlgt');let cur=336;
+const openPage=n=>{cur=Math.max(336,Math.min(392,n));dimg.src=`pages/p${cur}.webp`;dimg.alt='صفحة '+cur+' من الكتاب';dt.textContent='الكتاب – صفحة '+cur;if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}};
+document.getElementById('dprev').onclick=()=>openPage(cur-1);document.getElementById('dnext').onclick=()=>openPage(cur+1);document.getElementById('dclose').onclick=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b){copy(b.dataset.copy,b);return}
+ const pgb=e.target.closest('[data-page]');if(pgb){e.preventDefault();openPage(+pgb.dataset.page);return}
+ const go=e.target.closest('[data-go]');if(go){e.preventDefault();const el=document.getElementById(go.dataset.go);if(el)el.scrollIntoView({behavior:'smooth'});return}
+ const qz=e.target.closest('[data-quiz]');if(qz){const q=QUIZ[qz.dataset.quiz];let ok=0;q.items.forEach((it,i)=>{const k=q.id+'_'+i,r=document.getElementById(k+'-r'),v=store[k]||'';const good=v===it[1];if(good)ok++;r.textContent=v?(good?'✓':'✗'):'';r.className='r '+(v?(good?'ok':'no'):'')});document.getElementById(q.id+'-res').textContent=`${ok} من ${q.items.length} صحيحة`;return}
+ const tr=e.target.closest('[data-trace]');if(tr){const t=TRACE[tr.dataset.trace];let ok=0;t.ans.forEach((v,i)=>{const el=document.getElementById(t.id+'_'+i);const g=(el.value||'').trim()===v;if(g)ok++;el.classList.toggle('ok',g);el.classList.toggle('no',!g&&el.value!=='')});document.getElementById(t.id+'-res').textContent=ok===t.ans.length?'جدولك صحيح':`${ok} من ${t.ans.length} صحيحة؛ راجع وحدة تحكم المراقبة`;return}
+ if(e.target.id==='exp'){const t='ملف إنجاز – مشاريع برمجة الروبوت\n\n'+allFields().map(([k,l])=>`■ ${l}\n${store[k]||'—'}`).join('\n\n')+'\n\n■ الأنشطة المنجزة\n'+ALLACTS.map(a=>`(${a.id}) ${a.t}: ${store['done-'+a.id]?'أُنجز':'—'}`).join('\n')+'\n\n■ التقويم الذاتي\n'+P.map(p=>p.short+':\n'+p.check.map((c,i)=>`- ${c}: ${store[p.id+'chk'+i]||'—'}`).join('\n')).join('\n');copy(t,e.target)}
+ if(e.target.id==='clr'){const b=e.target;if(b.dataset.sure){store={};save();render()}else{b.dataset.sure=1;b.textContent='اضغط مرة أخرى للتأكيد'}}});
+render();
+}
+</script>
+</body>
+</html>
