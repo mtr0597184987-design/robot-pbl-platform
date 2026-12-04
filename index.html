@@ -186,16 +186,16 @@ const TOC=[['الوحدة الخامسة: برمجة الروبوت – أهدا
 const INTRO=[
  {id:'ت-1',t:'هل تذكر؟ بيئة فيكس كود في آر',type:'نشاط استكشافي',m:15,where:'vr.vex.com',p:337,pe:338,
   book:{d:'فيكس كود في آر (VEXcode VR) منصة برمجية قائمة على اللبنات ومدعومة من سكراتش لبرمجة الروبوت الافتراضي. تسحب اللبنات إلى مساحة العمل وتوصلها معًا. الملعب مساحة افتراضية تنفذ فيها مقاطعك بسيناريوهات مختلفة، مربعاته 200 × 200 مليمتر.'},
-  steps:['افتح vr.vex.com.','جد في الواجهة: فئات اللبنات البرمجية، وشريط الأدوات، وقائمة ملف، ومساحة العمل.','جد: فتح/إغلاق لوحة اللبنات، وتكبير/تصغير اللبنات، وحجم العرض القياسي.','اضغط «افتح الملعب» وجد: الكاميرا العلوية، وكاميرا الشخص الأول، وموضع البدء، وإعادة تعيين المشهد.','جد: تشغيل المقطع خطوة بخطوة، ونافذة المراقبة، ومستعرض البرمجة، ومقاطع الفيديو التعليمية.','جرّب الملاعب الثلاثة: خريطة الشبكة، وقماش الفن، وجدار المتاهة.','احفظ مشروعًا فارغًا باسمك وافتحه مرة أخرى.'],
+  task:'تعرّف على أجزاء واجهة فيكس كود في آر وملاعبها كما في «هل تذكر؟» (ص 337–338)، واحفظ مشروعًا فارغًا باسمك ثم افتحه.',
   ok:'وجدت كل أجزاء الواجهة، وحفظت مشروعًا وفتحته.',
   ai:{r:'يختبر معرفتك بأجزاء الواجهة بأسئلة، ولا يشرح لك البرمجة الآن.',p:'أنا طالب في الصف الثاني المتوسط وأتعرف على بيئة فيكس كود في آر. اسألني ثلاثة أسئلة عن أجزاء الواجهة لأتأكد أني عرفتها، ولا تشرح لي البرمجة الآن.'}},
  {id:'ت-2',t:'التدرب على المساعد الذكي',type:'نشاط تدريبي',m:20,where:'Gemini أو ChatGPT',proc:true,
-  steps:['افتح المساعد المخصص.','اقرأ دور المساعد في كل خطوة من خطوات المشروع (الجدول).','انسخ بطاقة اللغز واطلب تلميحًا لا حلًا.','حاول حل اللغز بعد التلميح، ثم اطلب تلميحًا ثانيًا إن احتجت.','ناقش زملاءك: متى يكون السؤال جيدًا؟'],
+  task:'تدرّب على طلب التلميح لا الحل: انسخ اللغز في السؤال الجاهز وأرسله إلى المساعد، وحاول حله بنفسك بعد التلميح.',
   rec:[['a-t2','ما الفرق بين أن تطلب الحل وأن تطلب التلميح؟ وكيف كان شعورك حين حللت اللغز بنفسك؟']],
   ok:'حللت اللغز بنفسك بعد تلميح أو تلميحين.',
   ai:{r:'يعطيك تلميحًا واحدًا لحل لغز، ثم يسألك ماذا جربت؛ هكذا سيعمل معك في كل المشاريع.',p:'لدي لغز: رتّب الأعداد 1 و2 و3 و4 في مربع 2×2 بحيث يكون مجموع كل صف 5، ومجموع كل عمود ليس 5.\nلا تعطني الحل. أعطني تلميحًا واحدًا فقط، ثم اسألني ماذا جربت.'}},
  {id:'ت-3',t:'ميثاق استخدام المساعد الذكي',type:'تعهّد',m:10,where:'المنصة',charter:true,
-  steps:['اقرأ بنود الميثاق.','ناقش مع زملائك بندًا واحدًا: لماذا هو مهم؟','اكتب اسمك الأول وتعهدك.'],
+  task:'اقرأ بنود ميثاق استخدام المساعد الذكي، واكتب تعهدك بالالتزام بها.',
   rec:[['charter','اسمي الأول وتعهدي بالميثاق']],
   ok:'كتبت تعهدك.',
   ai:{r:'يسألك عن موقف تحتاج فيه إلى أحد بنود الميثاق، لتتدرب على الالتزام به.',p:'اسألني عن موقف قد أُغرى فيه بطلب الحل من المساعد بدل التلميح، ثم اسألني: ماذا أفعل حسب الميثاق؟'}}];
@@ -210,6 +210,7 @@ const pg=(p,pe)=>`<button class="btn s" data-page="${p}">ص ${pe?p+'–'+pe:p}</
 const field=(id,lab)=>`<label class="f" for="${id}">${esc(lab)}</label><textarea id="${id}" data-k="${id}">${esc(store[id]||'')}</textarea><div class="saved" id="${id}-ok"></div>`;
 const copyBtn=(txt,lab)=>`<button class="btn" data-copy="${esc(txt)}">${lab||'نسخ'}</button>`;
 const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const AIHELP=['أعرض عليه فكرة مشروعي، فيسألني أسئلة تكشف ما يتكرر وما يتغير، ولا يصمم عني.','أعرض عليه خطتي، فيراجعها بأسئلة تكشف ما ينقصها، ولا يكتبها عني.','أطلب منه تلميحًا عندما أتعثر بعد أن أحاول بنفسي، فيعطيني تلميحًا واحدًا لا حلًا.','ألصق له كود بايثون من عارض الكود، فيشير إلى الجزء الذي أفحصه، ولا يصلحه عني.','أعرض عليه تقويمي لعملي، فيسألني عن الدليل، ولا يمنح درجة.','أعرض عليه شرحي، فيسألني كما يسأل زائر المعرض.'];
 const procTable=()=>`<div class="scroll"><table><tr><th>الخطوة</th><th>إجراء الذكاء الاصطناعي التوليدي</th></tr>${ORDER.map(s=>`<tr><th style="color:${ST[s]}">${s}</th><td>${esc(AIPROC[s])}</td></tr>`).join('')}</table></div>`;
 const quizBox=q=>`<p>${esc(q.t)}</p>${q.items.map((it,i)=>{const k=q.id+'_'+i;return `<div class="chk"><span>${q.code?`<code>${esc(it[0])}</code>`:esc(it[0])}</span><select data-k="${k}" id="${k}" aria-label="${esc(it[0])}"><option value=""></option>${q.opts.map(o=>`<option ${store[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select><span class="r" id="${k}-r"></span></div>`}).join('')}<div class="row" style="margin-top:8px"><button class="btn s" data-quiz="${q.id}">تحقق من إجاباتي</button><span class="note" id="${q.id}-res"></span></div>`;
 const traceBox=t=>`<div class="lbl">${esc(t.label)}</div><div class="trace">${[...Array(t.rows)].map((_,i)=>{const k=t.id+'_'+i;return `<div><label for="${k}">الحلقة ${i+1}</label><input id="${k}" data-k="${k}" inputmode="numeric" value="${esc(store[k]||'')}"></div>`}).join('')}</div><div class="row" style="margin-top:8px"><button class="btn s" data-trace="${t.id}">تحقق</button><span class="note" id="${t.id}-res"></span></div>`;
@@ -218,14 +219,14 @@ const rubricBox=p=>`<div class="scroll"><table><tr><th>المعيار</th><th>م
 const POE=[['توقّعي (قبل التشغيل)',1],['ما لاحظته (بعد التشغيل)',2],['تفسيري',3]];
 
 const actHtml=(a,p)=>{const done=store['done-'+a.id];
- return `<article class="act${done?' done':''}" id="act-${a.id}"><div class="ah"><span class="aid">النشاط (${a.id})</span><h3>${esc(a.t)}</h3><span class="tag ${a.kind==='p'?'pk':'wk'}">${a.kind==='p'?'مهمة المشروع':'ورشة مهارة'}</span><span class="tag">${a.m} دقائق</span><span class="tag">أين: ${esc(a.where)}</span>${a.p?pg(a.p,a.pe):''}<span class="sp"></span></div>
+ return `<article class="act${done?' done':''}" id="act-${a.id}"><div class="ah"><span class="aid">النشاط (${a.id})</span><h3>${esc(a.t)}</h3><span class="tag ${a.kind==='p'?'pk':'wk'}">${a.kind==='p'?'مهمة المشروع':'ورشة'}</span><span class="tag">${a.m} دقائق</span><span class="tag">أين: ${esc(a.where)}</span>${a.p?pg(a.p,a.pe):''}<span class="sp"></span></div>
 <div class="ab"><div>
 ${a.book?`<div class="book" style="margin-top:0"><h3>من الكتاب</h3>${a.book.d?`<p>${esc(a.book.d)}</p>`:''}${a.book.l?list(a.book.l):''}</div>`:''}
-${a.kind==='p'?`<div class="task"><h3>المطلوب منكم</h3><p style="margin:0">${esc(a.task)}</p>${a.dec&&a.dec.length?`<div class="lbl">قرارات تتخذها مجموعتكم</div>${list(a.dec)}`:''}${a.qs&&a.qs.length?`<div class="lbl">أسئلة توجّه تفكيركم</div>${list(a.qs)}`:''}</div>`:`<p class="note" style="margin:0 0 8px">ورشة مهارة من الكتاب: تتعلم فيها ما يحتاجه مشروعك، ثم تقرر مجموعتك كيف توظفه.</p>`}
+${a.task?`<div class="task"><h3>${a.kind==='p'?'المطلوب منكم':'المطلوب'}</h3><p style="margin:0">${esc(a.task)}</p>${a.dec&&a.dec.length?`<div class="lbl">قرارات تتخذها مجموعتكم</div>${list(a.dec)}`:''}${a.qs&&a.qs.length?`<div class="lbl">أسئلة توجّه تفكيركم</div>${list(a.qs)}`:''}</div>`:''}
 ${a.opts?`${a.optsLabel?`<div class="lbl">${esc(a.optsLabel)}</div>`:''}<div class="opts">${a.opts.map(o=>`<div class="opt"><b>${esc(o[0])}</b>${esc(o[1])}</div>`).join('')}</div>`:''}
-${a.steps?`<div class="lbl">ماذا تفعل</div>`:''}${(a.steps||[]).map((s,i)=>{const k='st-'+a.id+'-'+i;return `<label class="stp"><input type="checkbox" data-k="${k}" ${store[k]?'checked':''}><span>${esc(s)}</span></label>`}).join('')}
+
 ${a.charter?`<ol class="steps" style="margin-top:8px">${CHARTER.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>`:''}
-${a.proc?`<div style="margin-top:10px">${procTable()}</div>`:''}
+${a.proc?`<div style="margin-top:10px">${list(AIHELP)}</div>`:''}
 ${a.poe?`<div class="lbl">توقّع، ثم لاحظ، ثم فسّر</div><p style="margin:0 0 4px">${esc(a.poe)}</p><div class="poe">${POE.map(([l,n])=>{const k='poe-'+a.id+'-'+n;return `<div><label for="${k}">${l}</label><textarea id="${k}" data-k="${k}">${esc(store[k]||'')}</textarea></div>`}).join('')}</div>`:''}
 ${a.trace?traceBox(a.trace):''}
 ${a.quiz?`<div class="lbl">أجب هنا</div>${quizBox(a.quiz)}`:''}
@@ -239,7 +240,7 @@ ${(a.rec||[]).map(([k,l])=>field(k,l)).join('')}
 
 const strip=se=>`<div class="strip">${se.stages.map((g,i)=>`<a href="#${se.id}" data-go="st${i}" style="flex:${smin(g)} 1 0;background:${ST[g.s]}"><b>${esc(g.s)}</b><span>${smin(g)} دقيقة · ${g.acts.length} ${g.acts.length>2?'أنشطة':g.acts.length==2?'نشاطان':'نشاط'}</span></a>`).join('')}</div><div class="legend">مجموع الحصة: ${se.stages.reduce((a,g)=>a+smin(g),0)} دقيقة · المساعد الذكي حاضر في كل نشاط</div>`;
 const progHtml=acts=>{const d=acts.filter(a=>store['done-'+a.id]).length;return `<div class="legend" id="progt">أنجزت ${d} من ${acts.length} أنشطة</div><div class="prog"><i id="progb" style="width:${acts.length?d/acts.length*100:0}%"></i></div>`};
-const stageHtml=(g,i,p)=>`<section class="stage" id="st${i}"><div class="hd" style="background:${ST[g.s]}"><h2>${esc(g.s)}</h2><span class="min">${smin(g)} دقيقة</span></div><div class="aiproc"><b>إجراء الذكاء الاصطناعي التوليدي في هذه الخطوة:</b> ${esc(AIPROC[g.s])}</div><div style="padding:0 14px 4px">${g.acts.map(a=>actHtml(a,p)).join('')}</div></section>`;
+const stageHtml=(g,i,p)=>`<div id="st${i}">${g.acts.map(a=>actHtml(a,p)).join('')}</div>`;
 const hero=inner=>`<section class="hero"><div class="wrap">${inner}</div></section>`;
 let CUR=[];
 
@@ -249,7 +250,7 @@ V.home=()=>hero(`<div class="split"><div><h1>استخدام استراتيجية
 <p class="by">إعداد: <b>علي حسن علي الخيري</b></p>
 <div class="row" style="margin-top:14px"><a class="btn p" href="#intro">ابدأ بالحصة التمهيدية</a><a class="btn" href="#p1">المشروع الأول</a></div></div>
 <div class="fig" aria-label="روبوت يرسم شكلًا ثمانيًا يتبدل لون أضلاعه"><svg id="oct"></svg></div></div>`)+
-`<section class="band"><div class="wrap"><h2>خطوات الاستراتيجية، والذكاء الاصطناعي في كل خطوة</h2><div class="strip">${ORDER.map(s=>`<span style="flex:1 1 0;background:${ST[s]}"><b>${s}</b></span>`).join('')}</div>${procTable()}
+`<section class="band"><div class="wrap"><h2>كيف نتعلم في هذه الوحدة؟</h2><div class="g2"><div class="card"><h3>نعمل في مشاريع</h3><p>تعمل مع مجموعتك على ثلاثة مشاريع حقيقية، تقررون فيها تصميم منتجكم وطريقة بنائه وتختبرونه وتحسّنونه ثم تعرضونه. وتتعلم من أمثلة الكتاب وتدريباته في «الورش» ما يحتاجه مشروعك.</p></div><div class="card"><h3>كيف يساعدك المساعد الذكي؟</h3>${list(AIHELP)}</div></div>
 <h2 style="margin-top:28px">المشاريع</h2><div class="g3">${P.map(p=>`<div class="card"><span class="k">الحصص ${p.sessions[0].n}–${p.sessions.at(-1).n} · ${esc(p.lesson)} (${p.pages})</span><h3>${esc(p.short)}</h3><p class="dq">${esc(p.dq)}</p><a class="btn p" href="#${p.id}" style="margin-top:auto">افتح المشروع</a></div>`).join('')}</div></div></section>`;
 
 V.intro=()=>{CUR=INTRO;return hero(`<h1>الحصة التمهيدية</h1><p class="lead">قبل المشاريع: نتعرف على بيئة فيكس كود في آر كما في «هل تذكر؟»، ونتدرب على المساعد الذكي الذي سيرافقنا في كل نشاط.</p><div class="meta"><span class="tag o">45 دقيقة</span><span class="tag">3 أنشطة</span><span class="tag a">مساعد ذكي</span></div>${progHtml(INTRO)}`)+
@@ -257,19 +258,19 @@ V.intro=()=>{CUR=INTRO;return hero(`<h1>الحصة التمهيدية</h1><p cla
 
 P.forEach(p=>{V[p.id]=()=>hero(`<span class="tag o">${esc(p.lesson)} · ${p.pages}</span><h1 style="margin-top:10px">${esc(p.name)}</h1><p class="lead">${esc(p.scene)}</p>`)+
 `<section class="band"><div class="wrap"><div class="card" style="background:var(--or2);border:0"><span class="k">السؤال المحوري</span><h2 style="margin:0">${esc(p.dq)}</h2></div>
-<div class="g2" style="margin-top:18px"><div class="card"><h3>المنتج النهائي</h3><p>${esc(p.product)}</p><h3>المهارات التي سنحتاجها</h3>${list(p.skills)}</div><div class="card"><h3>مستوى التوجيه: ${esc(p.level)}</h3><p class="note" style="margin-top:0">تتخذ مجموعتك القرارات في كل خطوة، وتزداد مساحة قراراتها من مشروع لآخر.</p><h3>ما تقرره مجموعتكم</h3>${list(p.choice)}</div><div class="card"><h3>متطلبات المنتج (الحد الأدنى)</h3>${list(p.req)}</div><div class="card"><h3>دور المساعد الذكي في المشروع</h3>${procTable()}</div></div>
-<h2 style="margin-top:28px">الحصص والأنشطة</h2>${p.sessions.map(se=>`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">الحصة ${se.n}: ${esc(se.title)}</h3><a class="btn p" href="#${se.id}">افتح الحصة</a></div><p style="margin:6px 0 0">${esc(se.goal)} <span class="note">(${esc(se.pages)})</span></p>${strip(se)}<p class="note" style="margin-top:8px">${se.acts.map(a=>`(${a.id}) ${esc(a.t)}`).join(' · ')}</p></div>`).join('')}</div></section>`});
+<div class="g2" style="margin-top:18px"><div class="card"><h3>المنتج النهائي</h3><p>${esc(p.product)}</p><h3>المهارات التي سنحتاجها</h3>${list(p.skills)}</div><div class="card"><h3>مستوى التوجيه: ${esc(p.level)}</h3><p class="note" style="margin-top:0">تتخذ مجموعتك قرارات مشروعها، وتزداد مساحة قراراتها من مشروع لآخر.</p><h3>ما تقرره مجموعتكم</h3>${list(p.choice)}</div><div class="card"><h3>متطلبات المنتج (الحد الأدنى)</h3>${list(p.req)}</div><div class="card"><h3>كيف يساعدك المساعد الذكي في المشروع؟</h3>${list(AIHELP)}</div></div>
+<h2 style="margin-top:28px">الحصص والأنشطة</h2>${p.sessions.map(se=>`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">الحصة ${se.n}: ${esc(se.title)}</h3><a class="btn p" href="#${se.id}">افتح الحصة</a></div><p style="margin:6px 0 0">${esc(se.goal)} <span class="note">(${esc(se.pages)})</span></p><p class="note" style="margin-top:8px">${se.acts.map(a=>`(${a.id}) ${esc(a.t)}`).join(' · ')}</p></div>`).join('')}</div></section>`});
 
 SESS.forEach((se,i)=>{V[se.id]=()=>{const p=se.proj,pv=SESS[i-1],nx=SESS[i+1];CUR=se.acts;
- return hero(`<a href="#${p.id}" class="tag">${esc(p.name)}</a><h1 style="margin-top:10px">الحصة ${se.n}: ${esc(se.title)}</h1><p class="lead">${esc(se.goal)}</p><p><b>السؤال المحوري:</b> ${esc(p.dq)}</p><p class="note">صفحات الكتاب: ${esc(se.pages)}</p><p class="note"><span class="tag pk">مهمة المشروع</span> قرارها لمجموعتك، دون خطوات جاهزة · <span class="tag wk">ورشة مهارة</span> تتعلم فيها من الكتاب ما يحتاجه مشروعك</p>${strip(se)}${progHtml(se.acts)}`)+
+ return hero(`<a href="#${p.id}" class="tag">${esc(p.name)}</a><h1 style="margin-top:10px">الحصة ${se.n}: ${esc(se.title)}</h1><p class="lead">${esc(se.goal)}</p><p><b>السؤال المحوري:</b> ${esc(p.dq)}</p><p class="note">صفحات الكتاب: ${esc(se.pages)}</p><p class="note"><span class="tag pk">مهمة المشروع</span> قرارها لمجموعتك · <span class="tag wk">ورشة</span> تتعلم فيها من الكتاب ما يحتاجه مشروعك</p>${progHtml(se.acts)}`)+
 `<section class="band"><div class="wrap"><div class="row"><a class="btn" href="${VEX}">فتح فيكس كود في آر</a><span class="note">${esc(AI_RULES)}</span></div>
 ${se.stages.map((g,j)=>stageHtml(g,j,p)).join('')}
 <div class="home"><h2>النشاط البيتي</h2><p>${esc(se.home[0])}</p><p class="note">${esc(se.home[1])}</p>${field('home-'+se.n,'ماذا أنجزت في النشاط البيتي؟')}</div>
 <div class="next">${pv?`<a class="btn" href="#${pv.id}">→ الحصة ${pv.n}</a>`:'<span></span>'}${nx?`<a class="btn p" href="#${nx.id}">الحصة ${nx.n} ←</a>`:`<a class="btn p" href="#portfolio">ملف إنجازي ←</a>`}</div></div></section>`}});
 
 V.assistant=()=>hero(`<h1>المساعد الذكي</h1><p class="lead">${esc(AI_RULES)}</p><div class="row" style="margin-top:12px"><a class="btn v" href="${LINKS.gemini}">فتح المساعد في Gemini</a><a class="btn v" href="${LINKS.chatgpt}">فتح المساعد في ChatGPT</a></div>`)+
-`<section class="band"><div class="wrap"><h2>إجراء الذكاء الاصطناعي في كل خطوة</h2>${procTable()}
-<div class="g2" style="margin-top:18px"><div class="card"><h2>ميثاق الاستخدام</h2><ol class="steps">${CHARTER.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div><div class="card"><h2>كيف أكتب سؤالًا جيدًا؟</h2>${list(['أبدأ باسم الخطوة: «الخطوة: المتابعة».','أذكر ما أريد أن يفعله الروبوت.','أذكر ما جرّبته أو ألصق كود بايثون من عارض الكود.','أذكر ما حدث فعلًا.','أطلب تلميحًا أو سؤالًا، لا حلًا.'])}<p class="note">كل نشاط في المنصة فيه سؤال جاهز تنسخه وتكمل الفراغات.</p></div></div></div></section>`;
+`<section class="band"><div class="wrap"><h2>كيف يساعدك المساعد الذكي؟</h2>${list(AIHELP)}
+<div class="g2" style="margin-top:18px"><div class="card"><h2>ميثاق الاستخدام</h2><ol class="steps">${CHARTER.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div><div class="card"><h2>كيف أكتب سؤالًا جيدًا؟</h2>${list(['أبدأ باسم المهمة التي أعمل عليها.','أذكر ما أريد أن يفعله الروبوت.','أذكر ما جرّبته أو ألصق كود بايثون من عارض الكود.','أذكر ما حدث فعلًا.','أطلب تلميحًا أو سؤالًا، لا حلًا.'])}<p class="note">كل نشاط في المنصة فيه سؤال جاهز تنسخه وتكمل الفراغات.</p></div></div></div></section>`;
 
 V.book=()=>hero(`<h1>الكتاب: الوحدة الخامسة</h1><p class="lead">صفحات الوحدة كما في كتاب المهارات الرقمية للصف الثاني المتوسط (ص 336–392). اضغط أي موضوع لفتح صفحته.</p>`)+
 `<section class="band"><div class="wrap"><div class="toc">${TOC.map(([t,p])=>`<a href="#book" data-page="${p}"><span>${esc(t)}</span><span>ص ${p}</span></a>`).join('')}</div></div></section>`;
